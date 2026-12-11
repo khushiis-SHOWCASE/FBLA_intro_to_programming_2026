@@ -1,0 +1,1382 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Parkinsans:wght@300..800&display=swap');
+
+* {
+    font-family: "Parkinsans", sans-serif;
+    font-weight: 450;
+    color: #444;
+}
+
+body {
+    background-color: #eeeeeee1;
+    height: 100%;
+    margin: 0;
+    transition: background-color 1.5s ease, color 1.5s ease;
+}
+
+button, input, select {
+    background-color: white;
+    color: #444;
+    border: solid 3px #bdbdbd;
+    border-radius: 5px;
+}
+
+button {
+    padding: 5px;
+    transition: 1s;
+    text-align: center;
+}
+
+button:hover {
+    background-color: #f2f7fb;
+    transform: translateY(-5px);
+    cursor: pointer;
+}
+
+input::placeholder { color: #444; }
+
+.hide {
+    display: none !important;
+}
+.show {
+    display: block;
+}
+
+.error {
+    border: 1px solid #d33;
+}
+.error-msg {
+    display: block;
+    color: #d33;
+    font-size: 12px;
+    min-height: 14px;
+    margin-top: 2px;
+}
+
+/* ======================================== NAV BAR ============================== */
+
+#navBar {
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    position: relative;
+    z-index: 50;
+    transition: background-color 1.5s ease;
+}
+
+#navBar ul {
+    display: flex;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: static;
+    transform: none;
+}
+
+#navBar ul li {
+    text-decoration: none;
+    text-align: center;
+    display: inline-block;
+    color: rgb(32, 179, 32);
+    transition: 0.4s;
+    margin: 0 20px;
+    cursor: pointer;
+    padding: 5px 7.5px;
+    font-size: 20px;
+    border-radius: 10px;
+}
+
+#navBar ul li:hover {background-color: white;}
+
+#navBar h3 {
+    margin: 0 10px;
+    font-size: 18px;}
+
+.float-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#playerMoney {
+    background-color: rgb(239, 239, 131);
+    color: #555;
+}
+
+#petNameDisplay2 {
+    background-color: rgb(121, 219, 236);
+    color: rgb(0, 122, 144);
+}
+
+#playerMoney, #petNameDisplay2 {
+    padding: 5px 10px;
+    border-radius: 15px;
+    margin: 0;
+    font-weight: 600;
+    text-align: center;
+    min-width: 55px;
+    font-size: 18px;
+}
+
+/* ===================== TIME BAR ===================== */
+
+#timeBar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 1.5s ease, color 1.5s ease;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+#timeBar.hide {
+    display: none !important;
+}
+
+#gameDateTime {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+#timeOfDayLabel {
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* ==================================== TIME OF DAY THEMES ================================ */
+
+body.theme-dawn {
+    background-color: #fce4b0;
+}
+body.theme-dawn #navBar {
+    background-color: #fdf0d5;
+}
+body.theme-dawn #navBar ul li {
+    color: #7a4a00;
+}
+body.theme-dawn #navBar ul li:hover {
+    background-color: #f1dcb3;
+    color: #4a2e05;
+}
+body.theme-dawn #timeBar {
+    background-color: #fbe0a0;
+    color: #7a4a00;
+}
+
+body.theme-dawn #timeOfDayLabel {
+    background-color: #f6a623;
+    color: white;
+}
+body.theme-dawn .pet-card, body.theme-dawn .wallet-card, body.theme-dawn #reportContainer, body.theme-dawn #inputContainer {
+    background: #fffdf5;
+}
+
+body.theme-morning {
+    background-color: #d4ecff;
+}
+body.theme-morning #navBar {
+    background-color: #eaf5ff;
+}
+body.theme-morning #navBar ul li {
+    color: #003a6b;
+}
+body.theme-morning #navBar ul li:hover {
+    background-color: #bed3e7;
+    color: #00223e;
+}
+body.theme-morning #timeBar {
+    background-color: #c9e8ff;
+    color: #003a6b;
+}
+body.theme-morning #timeOfDayLabel {
+    background-color: #2196f3;
+    color: white;
+}
+
+body.theme-afternoon {
+    background-color: #e8f4e8;
+}
+body.theme-afternoon #navBar {
+    background-color: #f0faf0;
+}
+
+body.theme-afternoon #navBar ul li {
+    color: #49b549;
+}
+body.theme-afternoon #navBar ul li:hover {
+    background-color: #c5e9c5;
+    color: #337933;
+}
+
+body.theme-afternoon #timeBar {
+    background-color: #d4edda;
+    color: #1a4a1a;
+}
+
+body.theme-afternoon #timeOfDayLabel {
+    background-color: #4caf50;
+    color: white;
+}
+
+body.theme-evening {
+    background-color: #f3e5d8;
+}
+
+body.theme-evening #navBar {
+    background-color: #faf0e8;
+}
+
+body.theme-evening #navBar ul li {
+    color: #6b3300;
+}
+
+body.theme-evening #navBar ul li:hover {
+    background-color: #efd0ae;
+    color: #6b3300;
+}
+
+body.theme-evening #timeBar {
+    background-color: #f0d9c8;
+    color: #6b3300;
+}
+
+body.theme-evening #timeOfDayLabel {
+    background-color: #ff7043;
+    color: white;
+}
+
+body.theme-sunset {
+    background-color: #ffe0c0;
+}
+
+body.theme-sunset #navBar {
+    background-color: #fff0e0;
+}
+
+body.theme-sunset #navBar ul li {
+    color: #7a3000;
+}
+
+body.theme-sunset #navBar ul li:hover {
+    background-color: #efd0ae;
+    color: #441b00;
+}
+body.theme-sunset #timeOfDayLabel {
+    background-color: #ff5722;
+    color: white;
+}
+
+body.theme-night {
+    background-color: #1a2340;
+}
+body.theme-night * {
+    color: #c8d8f0;
+}
+body.theme-night #navBar {
+    background-color: #1e2a4a;
+}
+body.theme-night #navBar ul li {
+    color: #8aafd4;
+}
+
+body.theme-night #navBar ul li:hover {
+    background-color: #2b417b;
+    color: #648bb3;
+}
+body.theme-night #timeBar {
+    background-color: #162035;
+    color: #8aafd4;
+}
+body.theme-night #timeOfDayLabel {
+    background-color: #3f5185;
+    color: #c8d8f0;
+}
+
+body.theme-night .pet-card, body.theme-night .wallet-card, body.theme-night #reportContainer, body.theme-night #inputContainer, body.theme-night #stats, body.theme-night #log, body.theme-night #actionsSpend, body.theme-night #actionsEarn {
+    background: #1e2a4a;
+    border: 1px solid #2e3d60;
+}
+body.theme-night button, body.theme-night input, body.theme-night select {
+    background-color: #2a3858;
+    border-color: #3d527a;
+    color: #c8d8f0;
+}
+body.theme-night #logArea {
+    background: #162035;
+    border-color: #2e3d60;
+}
+body.theme-night .stat-row {
+    border-bottom-color: #2e3d60;
+}
+
+body.theme-night .stat-val {
+    color: #8ad4c8;
+}
+
+body.theme-night #walletBigBalance, body.theme-night #savingsBigBalance {
+    color: #8ad4c8;
+}
+
+body.theme-midnight {
+    background-color: #0d1520;
+}
+
+body.theme-midnight * {
+    color: #8aafd4;
+}
+
+body.theme-midnight #navBar {
+    background-color: #111d30;
+}
+
+body.theme-midnight #navBar ul li {
+    color: #5a7aaa;
+}
+
+body.theme-midnight #navBar ul li:hover {
+    background-color: rgb(67, 88, 143); color: rgb(122, 158, 195);
+}
+
+body.theme-midnight #timeBar {
+    background-color: #0a1018;
+    color: #5a7aaa;
+}
+
+body.theme-midnight #timeOfDayLabel {
+    background-color: #1a2a4a;
+    color: #8aafd4;
+}
+
+body.theme-midnight .pet-card, body.theme-midnight .wallet-card, body.theme-midnight #reportContainer, body.theme-midnight #inputContainer, body.theme-midnight #stats, body.theme-midnight #log, body.theme-midnight #actionsSpend, body.theme-midnight #actionsEarn {
+    background: #111d30;
+    border: 1px solid #1e2e4a;
+}
+
+body.theme-midnight button, body.theme-midnight input, body.theme-midnight select {
+    background-color: #1a2840;
+    border-color: #2a3858;
+    color: #8aafd4;
+}
+
+body.theme-midnight #logArea {
+    background: #0d1520;
+    border-color: #1e2e4a;
+}
+body.theme-midnight .stat-row {
+    border-bottom-color: #1e2e4a;
+}
+body.theme-midnight .stat-val {color: #5a9a90;}
+
+/* ===================== PLAY SCREEN ===================== */
+
+h1 {
+    text-align: center;
+}
+
+#play {
+    height: 100%;
+}
+
+#playButton {
+    position: absolute;
+    left: 50%;
+    top: 75%;
+    transform: translate(-50%, -50%);
+    font-size: 45px;
+    border-radius: 15px;
+    transition: 1s;
+}
+
+#backgroundImage {
+    display: block;
+    width: 1550px;
+    margin: 0 auto;
+    transition: 0.3s;
+    max-height: 99vh;
+}
+
+#playButton, #backgroundImage {
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+/* ===================== INPUT SCREEN ===================== */
+
+#inputContainer {
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    padding: 10px;
+    border-radius: 5px;
+    width: 300px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    transition: background-color 1.5s ease;
+}
+
+#inputContainer h2 {
+    margin: 0;
+    text-align: center;
+}
+
+#inputContainer div {
+    margin: 10px 0;
+}
+
+#inputContainer input, #inputContainer select {
+    float: right;
+    box-sizing: border-box;
+    width: 135px;
+}
+
+#inputContainer button {
+    display: block;
+    margin: 0 auto;
+}
+#submitInputs:hover {font-size: 17px;
+}
+
+/* ===================== MY PET PAGE ===================== */
+
+#petPageHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px 0 20px;
+}
+
+#petPageHeader h2 { margin: 0; }
+
+#petPageLayout {
+    display: grid;
+    grid-template-columns: 300px 1fr 1fr;
+    gap: 16px;
+    padding: 16px 20px;
+    align-items: start;
+}
+
+.pet-card {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: background-color 1.5s ease;
+}
+
+/* Left: big pet display */
+#petDisplayCard {
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-height: 520px;
+    justify-content: center;
+}
+
+#petDisplayCard h3 {
+    font-size: 22px;
+    margin: 0 0 10px 0;
+}
+
+#petReaction {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border-radius: 12px;
+    padding: 16px 12px;
+    width: 100%;
+    transition: background-color 0.3s ease;
+}
+
+#petEmoji {
+    width: 85%;
+    max-width: 260px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+}
+
+#emotionEmoji {
+    font-size: 48px;
+    margin: 0;
+}
+
+#petTypeDisplay {
+    font-weight: bold;
+    margin: 0;
+    font-size: 13px;
+}
+
+#petStatus {font-size: 14px;
+    margin: 0;
+    color: #666;
+}
+
+#petReaction.happy {background-color: #c3e8c3;
+    color: #1b5e20;
+}
+#petReaction.energetic {
+    background-color: #b3e5ff;
+    color: #01579b;
+}
+
+#petReaction.sad {
+    background-color: #ffcccc;
+    color: #b71c1c;
+}
+
+#petReaction.sick {
+    background-color: #ffd9b3;
+    color: #e65100;
+}
+
+#petReaction.hungry {
+    background-color: #ffffcc;
+    color: #f57f17;
+}
+
+#petReaction.tired {
+    background-color: #e0e0e0;
+    color: #424242;
+}
+
+#petReaction.neutral {
+    background-color: white;
+    color: #030d14;
+}
+
+/* Middle: stacked action cards */
+#actionsColumn {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#actionsSpend h3, #actionsEarn h3 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    text-align: center;
+}
+
+#actionsSpend button, #actionsEarn button {
+    display: block;
+    width: 100%;
+    margin: 5px 0;
+    padding: 8px;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+/* Right: stats + log stacked */
+#infoColumn {
+    grid-column: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#stats h3 {
+    margin: 0 0 12px 0;
+    font-size: 15px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+    transition: border-color 1.5s ease;
+}
+
+.stat-row:last-child {
+    border-bottom: none;
+}
+.stat-label {
+    color: #666;
+}
+.stat-val {font-weight: bold;
+    color: #0b2538;
+}
+
+#log h3 {
+    margin: 0 0 10px 0;
+    font-size: 15px;
+}
+
+#logArea {
+    height: 200px;
+    overflow-y: auto;
+    text-align: left;
+    padding: 8px;
+    border: 1px solid #e5e5e5;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+    transition: background-color 1.5s ease, border-color 1.5s ease;
+}
+
+#gameContainer {
+    display: none;
+}
+
+/* ===================== WALLET PAGE ===================== */
+
+#wallet h1 {
+    text-align: center;
+    margin: 16px 0 0 0;
+}
+
+#walletPageLayout {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#walletTopRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+#walletBottomRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+}
+
+.wallet-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: background-color 1.5s ease;
+}
+
+.wallet-card-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #888;
+    margin-bottom: 8px;
+}
+
+.wallet-balance-card {
+    border-top: 4px solid #94c7b4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.balance-trio {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+}
+
+.balance-trio-center, .balance-trio-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 16px 10px;
+    background: #f5fbff;
+    border-radius: 12px;
+    border: none;
+    box-shadow: none;
+    text-align: center;
+}
+
+.balance-trio-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #888;
+}
+
+.balance-trio-value {
+    font-size: 55px;
+    font-weight: 900;
+    color: #0b2538;
+    line-height: 1;
+}
+
+#walletBigBalance {
+    font-size: 56px;
+    font-weight: 750;
+    color: #0b2538;
+    line-height: 1;
+    margin: 8px 0;
+    transition: color 1.5s ease;
+}
+
+.wallet-goal-text { font-size: 14px; color: #94c7b4; font-weight: 600; }
+
+/* ===================== GOAL PROGRESS BAR ===================== */
+
+.goal-progress-wrap {
+    width: 100%;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #e8f0ee;
+}
+
+.goal-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.goal-progress-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #888;
+}
+
+.goal-progress-percent {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0b2538;
+}
+
+.goal-progress-track {
+    width: 100%;
+    height: 12px;
+    background: #e8f0ee;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.goal-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #94c7b4, #0b2538);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    max-width: 100%;
+}
+
+.wallet-savings-card {
+    border-top: 4px solid #6ba99f;
+}
+
+#savingsBigBalance {
+    font-size: 35px;
+    font-weight: 800;
+    color: #0b2538;
+    margin: 6px 0;
+    transition: color 1.5s ease;
+}
+
+.wallet-interest-text {
+    font-size: 18px;
+    color: #6ba99f;
+    font-weight: 600;
+    margin: 4px 0; 
+}
+
+.wallet-info-text {
+    font-size: 14px;
+    color: #aaa;
+    margin: 2px 0 12px 0;
+}
+
+#savingsActions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.savingsBtn {
+    flex: 1;
+    padding: 8px;
+    font-size: 13px;
+    border-radius: 8px;
+    background: #f0faf7;
+    border: 2px solid #94c7b4;
+    color: #0b2538;
+    font-weight: 600;
+}
+
+.savingsBtn:hover {
+    background: #94c7b4;
+    color: white;
+}
+
+.wallet-stocks-card {
+    border-top: 4px solid #ff9800;
+}
+
+.wallet-portfolio-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ff9800;
+    margin: 4px 0 10px 0;
+}
+
+.stock-info-box {
+    background: #fffbf0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 11px;
+    margin-bottom: 12px;
+    border-left: 3px solid #ff9800;
+}
+
+.stock-info-box p {
+    margin: 3px 0;
+}
+
+#stocksActions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stockBtn {
+    padding: 8px;
+    font-size: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    border: 2px solid #ddd;
+    width: 100%;
+}
+
+.blue-chip-btn {
+    border-color: #2196f3;
+    color: #2196f3;
+    background: #f0f8ff; 
+}
+
+.blue-chip-btn:hover {
+    background: #2196f3;
+    color: white;
+}
+.growth-btn {
+    border-color: #ff9800;
+    color: #ff9800;
+    background: #fffbf0;
+}
+.growth-btn:hover {
+    background: #ff9800;
+    color: white;
+}
+.penny-btn {
+    border-color: #f44336;
+    color: #f44336;
+    background: #fff5f5;
+}
+.penny-btn:hover {
+    background: #f44336;
+    color: white;
+}
+
+.wallet-pending-card {
+    border-top: 4px solid #ffc107;
+}
+.wallet-resolved-card {
+    border-top: 4px solid #4caf50;
+}
+
+.stocks-list-area {
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.empty-stocks-msg {
+    color: #bbb;
+    font-size: 13px;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.stockCard {
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin: 6px 0;
+    font-size: 16px;
+}
+
+.stockCard.pending {
+    border-left: 4px solid #ffc107;
+    background: #fffbf0;
+}
+.stockCard.success {
+    border-left: 4px solid #4caf50;
+    background: #f1f8e9;
+}
+.stockCard.failed  {
+    border-left: 4px solid #f44336;
+    background: #ffebee;
+}
+.stockTimer {
+    font-weight: bold;
+    color: #ffc107;
+    animation: pulse 1s infinite;
+}
+
+/* ===================== BUTTONS ===================== */
+
+#resetBtn, #backToGameBtn {
+    background-color: #ff6b6b;
+    color: white;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+    margin: 8px 0;
+}
+
+#resetBtn:hover {
+    background-color: #ff5252;
+    transform: translateY(-1px);
+}
+#resetBtn {
+    margin-left: 5px;
+}
+
+#backToGameBtn {
+    background-color: #0b2538;
+    color: white;
+}
+#backToGameBtn:hover {
+    background-color: #094363;
+}
+
+/* ===================== BANKING HEADER (replaced by time bar) ===================== */
+
+#bankingHeader {
+    display: none !important;
+}
+
+/* ===================== ANIMATIONS ===================== */
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes medicalPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4); }
+    50% { transform: scale(1.02); box-shadow: 0 6px 16px rgba(255, 107, 107, 0.6); }
+}
+
+/* ===================== MEDICAL ALERT ===================== */
+
+#medicalAlert {
+    margin-top: 15px;
+    padding: 12px;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
+    border: 2px solid #d32f2f;
+    border-radius: 8px;
+    color: white;
+    text-align: center;
+    animation: medicalPulse 1s ease-in-out infinite;
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+}
+
+#medicalAlert.infected {
+    background: linear-gradient(135deg, #d32f2f 0%, #ff6b6b 100%);
+    border-color: #b71c1c;
+}
+#medicalAlert.injured {
+    background: linear-gradient(135deg, #f57c00 0%, #ffb74d 100%);
+    border-color: #e65100;
+}
+#medicalAlert.poisoned {
+    background: linear-gradient(135deg, #7b1fa2 0%, #ba68c8 100%);
+    border-color: #4a148c;
+}
+#medicalAlert.fractured {
+    background: linear-gradient(135deg, #1565c0 0%, #42a5f5 100%);
+    border-color: #0d47a1;
+}
+#medicalAlert.allergic  {
+    background: linear-gradient(135deg, #c2185b 0%, #f06292 100%);
+    border-color: #880e4f;
+}
+
+#medicalCondition {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0 0 5px 0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+#medicalDescription {
+    font-size: 13px;
+    margin: 0;
+    opacity: 0.95;
+}
+
+#vetBtn {
+    transition: background-color 0.3s ease;
+}
+
+/* ===================== REPORT PAGE ===================== */
+
+#report {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+#reportFilters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+#reportFilters span {
+    font-weight: bold;
+    color: #444;
+    margin-right: 4px;
+}
+
+.reportFilterBtn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 2px solid #94c7b4;
+    background: white;
+    color: #444;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.reportFilterBtn:hover {
+    background: #e8f7f3;
+    transform: translateY(-2px);
+}
+.reportFilterBtn.active {
+    background: #94c7b4;
+    color: white;
+    border-color: #6ba99f;
+    font-weight: bold;
+}
+
+.report-stats-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0 20px 0;
+}
+
+.report-stat-card {
+    flex: 1 1 130px;
+    background: #f5fbff;
+    border: 2px solid #daf5ff;
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.report-stat-label {
+    font-size: 12px;
+    color: #666;
+    font-weight: 600;
+    text-align: center;
+}
+.report-stat-value {
+    font-size: 22px;
+    font-weight: bold;
+    color: #444;
+    text-align: center; }
+
+.report-stat-value #earnedAmount {
+    font-weight: bold;
+}
+
+#reportContainer {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 0 2%;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+
+.report-summary {
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #0b2538;
+
+}
+.report-summary h3 {
+    margin-top: 0;
+}
+.report-category {
+    margin: 20px 0;
+}
+.report-category h4 {
+    margin: 10px 0 5px 0;
+}
+
+.bar-container {
+    width: 100%;
+    height: 30px;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 8px 0;
+}
+
+.bar {
+    height: 100%;
+    background: linear-gradient(90deg, #94c7b4, #0b2538);
+    transition: width 0.3s ease;
+}
+
+/* ===================== HELP PAGE ===================== */
+
+#help {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+}
+
+#help div {
+    padding: 15px;
+    border-radius: 25px;
+}
+
+.faq-answer {
+    display: none;
+    padding-left: 10px;
+}
+
+.faq-question {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    padding-right: 20px;
+}
+
+.faq-question::after {
+    content: "▼";
+    position: absolute;
+    right: 0; transition:
+    transform 0.3s ease;
+}
+
+.faq-question.active::after {
+    transform: rotate(-180deg);
+}
+
+/* ===================== CHATBOT WIDGET ===================== */
+
+#chatbotBubble {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+#chatbotBubble.hide {
+    display: none !important;
+}
+
+#chatbotToggle {
+    background: #0b2538;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    transition: background 0.2s ease, transform 0.15s ease;
+    white-space: nowrap;
+}
+
+#chatbotToggle:hover {
+    background: #1a3f5c;
+    transform: translateY(-2px);
+}
+
+#chatbotWindow {
+    display: none;
+    flex-direction: column;
+    width: 320px;
+    max-height: 480px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+}
+
+#chatbotWindow.open {
+    display: flex;
+}
+
+#chatbotHeader {
+    background: #444;
+    color: white;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+#chatbotHeader span {
+    color: white;
+}
+
+#chatbotClose {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+    transition: opacity 0.15s;
+}
+
+#chatbotClose:hover {
+    opacity: 0.7;
+    transform: none;
+    background: transparent;
+}
+
+#chatbotMessages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: white;
+    min-height: 120px;
+    max-height: 220px;
+}
+
+.chat-msg {
+    max-width: 85%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.chat-msg.bot {
+    background: #91f3ab;
+    color: #444;
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+}
+
+.chat-msg.user {
+    background: #91c2f3;
+    color: #444;
+    border-bottom-right-radius: 4px;
+    align-self: flex-end;
+}
+
+#chatbotQuestions {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    max-height: 200px;
+    border-top: 1px solid #eee;
+    background: white;
+    flex-shrink: 0;
+}
+
+.chat-question-btn {
+    background: #f0f4f8;
+    border: 1px solid #d0dce8;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    color: #0b2538;
+    font-weight: 500;
+    transition: background 0.15s ease, transform 0.1s ease;
+    white-space: normal;
+    line-height: 1.3;
+}
+
+.chat-question-btn:hover {
+    background: #dce8f5;
+    transform: translateX(2px);
+}
+
+/* Night/midnight theme adjustments for chatbot */
+body.theme-night #chatbotWindow, body.theme-midnight #chatbotWindow {
+    background: #1e2a4a;
+    border-color: #2e3d60;
+}
+
+body.theme-night #chatbotMessages, body.theme-midnight #chatbotMessages {
+    background: #162035;
+}
+
+body.theme-night .chat-msg.bot, body.theme-midnight .chat-msg.bot {
+    background: #2a3858;
+    color: #c8d8f0;
+}
+
+body.theme-night #chatbotQuestions, body.theme-midnight #chatbotQuestions {
+    background: #1e2a4a;
+    border-color: #2e3d60;
+}
+
+body.theme-night .chat-question-btn, body.theme-midnight .chat-question-btn {
+    background: #2a3858;
+    border-color: #3d527a;
+    color: #c8d8f0;
+}
+
+body.theme-night .chat-question-btn:hover, body.theme-midnight .chat-question-btn:hover {
+    background: #3d527a;
+}

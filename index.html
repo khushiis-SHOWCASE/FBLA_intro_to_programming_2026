@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="stylesheet.css">
+    <title>VirtuPals</title>
+</head>
+<body>
+
+    <!-- NAV BAR -->
+    <nav id="navBar" class="hide">
+        <h3 style="font-weight: bold;">VirtuPals</h3>
+        <ul>
+            <li onclick="window.navigateTo('myPet')">My Pet</li>
+            <li onclick="window.navigateTo('wallet')">Wallet</li>
+            <li onclick="window.navigateTo('report')">Budget Report</li>
+            <li onclick="window.navigateTo('help')">Help</li>
+        </ul>
+        <div class="float-right">
+            <h3 id="petNameDisplay2"></h3>
+            <h3 id="playerMoney"></h3>
+        </div>
+    </nav>
+
+    <!-- TIME BAR -->
+    <div id="timeBar" class="hide">
+        <span id="gameDateTime">Loading...</span>
+        <span id="timeOfDayLabel">—</span>
+    </div>
+
+    <!-- PLAY SCREEN -->
+    <section id="play" class="page show">
+        <div id="backgroundImageContainer">
+            <img id="backgroundImage" src="images/virtupals.jpg">
+        </div>
+        <button id="playButton" href="#input">Play</button>
+    </section>
+
+    <!-- INPUT SCREEN -->
+    <section id="input" class="page hide">
+        <h1>VirtuPals</h1>
+        <div id="inputContainer">
+            <h2>Create Your Pet</h2>
+            <div class="userNameContainer">
+                Your name:
+                <input id="userName" type="text" placeholder="enter your name"/>
+                <span class="error-msg" id="userNameError"></span>
+            </div>
+            <div class="petNameContainer">
+                Pet name:
+                <input id="petName" type="text" placeholder="enter pet name"/>
+                <span class="error-msg" id="petNameError"></span>
+            </div>
+            <div class="petTypeContainer">
+                Pet type:
+                <select id="petType">
+                    <option value="">Please select pet type</option>
+                    <option value="Dog">Dog</option>
+                    <option value="Cat">Cat</option>
+                    <option value="Rabbit">Rabbit</option>
+                    <option value="Turtle">Turtle</option>
+                </select>
+                <span class="error-msg" id="petTypeError"></span>
+            </div>
+            <div class="savingsContainer">
+                Savings Goal:
+                <input id="savingsGoal" type="number" placeholder="enter goal (USD)">
+                <span class="error-msg" id="savingsGoalError"></span>
+            </div>
+            <div class="difficultyContainer">
+                Difficulty Level:
+                <select id="difficulty">
+                    <option value="">Please select difficulty</option>
+                    <option value="easy">Easy</option>
+                    <option value="normal">Normal</option>
+                    <option value="hard">Hard</option>
+                </select>
+                <span class="error-msg" id="difficultyError"></span>
+            </div>
+            <button id="submitInputs">submit &amp; play</button>
+        </div>
+    </section>
+
+    <!-- MY PET SCREEN -->
+    <section id="myPet" class="page hide">
+        <div id="petPageHeader">
+            <h2 id="userNameDisplay"></h2>
+            <button id="resetBtn" title="Reset and start over">Reset Game</button>
+        </div>
+
+        <div id="petPageLayout">
+
+            <!-- LEFT: Big pet display -->
+            <div id="petDisplayCard" class="pet-card">
+                <h3 id="petNameDisplay"></h3>
+                <div id="petReaction">
+                    <img id="petEmoji" src="" alt="Pet">
+                    <p id="petTypeDisplay"></p>
+                    <p id="emotionEmoji">😊</p>
+                    <p id="petStatus">Your pet is happy!</p>
+                </div>
+                <div id="medicalAlert" class="hide">
+                    <p id="medicalCondition"></p>
+                    <p id="medicalDescription"></p>
+                </div>
+            </div>
+
+            <!-- MIDDLE: Stacked action cards -->
+            <div id="actionsColumn">
+                <div id="actionsSpend" class="pet-card">
+                    <h3>💸 Spend Money</h3>
+                    <button id="feedBtn">Feed ($5)</button>
+                    <button id="playBtn">Play ($2)</button>
+                    <button id="restBtn">Rest (Free)</button>
+                    <button id="cleanBtn">Clean ($2)</button>
+                    <button id="vetBtn">Vet Visit ($20)</button>
+                </div>
+                <div id="actionsEarn" class="pet-card">
+                    <h3>🧹 Earn Money</h3>
+                    <button id="dishesBtn">Do Dishes (+$5)</button>
+                    <button id="cleanRoomBtn">Clean Room (+$7)</button>
+                    <button id="takeTrashBtn">Take Trash (+$5)</button>
+                    <button id="laundryBtn">Laundry (+$9)</button>
+                </div>
+            </div>
+
+            <!-- RIGHT: Stats + Log stacked -->
+            <div id="infoColumn">
+                <div id="stats" class="pet-card">
+                    <h3>📊 Pet Stats</h3>
+                    <div class="stat-row"><span class="stat-label">Hunger 🍖</span><span id="hungerStats" class="stat-val">0%</span></div>
+                    <div class="stat-row"><span class="stat-label">Happiness 😊</span><span id="happinessStats" class="stat-val">100%</span></div>
+                    <div class="stat-row"><span class="stat-label">Energy ⚡</span><span id="energyStats" class="stat-val">100%</span></div>
+                    <div class="stat-row"><span class="stat-label">Cleanliness 🛁</span><span id="cleanlinessStats" class="stat-val">100%</span></div>
+                    <div class="stat-row"><span class="stat-label">Health ❤️</span><span id="healthStats" class="stat-val">100%</span></div>
+                    <div class="stat-row"><span class="stat-label">Age 🎂</span><span id="ageStats" class="stat-val">0 days</span></div>
+                </div>
+                <div id="log" class="pet-card">
+                    <h3>Activity Log 📋</h3>
+                    <div id="logArea"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WALLET SCREEN -->
+    <section id="wallet" class="page hide">
+        <h1>Wallet</h1>
+        <div id="walletPageLayout">
+            <div id="walletTopRow">
+                <div class="wallet-card wallet-balance-card">
+                    <div id="moneySaved" style="display:none">Wallet: $0</div>
+                    <div class="balance-trio">
+                        <div class="balance-trio-side">
+                            <span class="balance-trio-label">💸 Total Spent</span>
+                            <span class="balance-trio-value" id="balanceTotalSpent">$0</span>
+                        </div>
+                        <div class="balance-trio-center">
+                            <span class="balance-trio-label">💰 Current Balance</span>
+                            <div id="walletBigBalance">$0</div>
+                            <div id="goal" class="wallet-goal-text">Goal: $0 (0%)</div>
+                        </div>
+                        <div class="balance-trio-side">
+                            <span class="balance-trio-label">💰 Total Earned</span>
+                            <span class="balance-trio-value" id="balanceTotalEarned">$0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="wallet-card wallet-savings-card">
+                    <div class="wallet-card-label">Savings Account 🏦</div>
+                    <div id="savingsBigBalance">$0.00</div>
+                    <p id="savingsBalance" style="display:none">Savings: $0</p>
+                    <p id="walletBalanceSavings" style="display:none">Wallet: $0</p>
+                    <p id="savingsInterest" class="wallet-interest-text">Interest earned: $0.00</p>
+                    <p class="wallet-info-text">0.5% interest per cycle · ~30% annual</p>
+                    <div id="savingsActions">
+                        <button id="depositBtn" class="savingsBtn">Deposit</button>
+                        <button id="withdrawBtn" class="savingsBtn">Withdraw</button>
+                    </div>
+                </div>
+            </div>
+            <div id="walletBottomRow">
+                <div class="wallet-card wallet-stocks-card">
+                    <div class="wallet-card-label">📈 Invest in Stocks</div>
+                    <p id="walletBalanceStocks" style="display:none">Wallet: $0</p>
+                    <p id="portfolioValue" class="wallet-portfolio-text">Pending: $0</p>
+                    <div class="stock-info-box">
+                        <p><span style="color:#2196f3">🔵 Blue Chip</span> — $10 → +$15 win (75%)</p>
+                        <p><span style="color:#ff9800">🟠 Growth</span> — $30 → +$45 win (60%)</p>
+                        <p><span style="color:#f44336">🔴 Penny</span> — $50 → +$100 win (50%)</p>
+                    </div>
+                    <div id="stocksActions">
+                        <button id="buyBlueChipBtn" class="stockBtn blue-chip-btn">🔵 Blue Chip ($10)</button>
+                        <button id="buyGrowthBtn" class="stockBtn growth-btn">🟠 Growth ($30)</button>
+                        <button id="buyPennyBtn" class="stockBtn penny-btn">🔴 Penny ($50)</button>
+                    </div>
+                </div>
+                <div class="wallet-card wallet-pending-card">
+                    <div class="wallet-card-label">Pending Stocks ⏳</div>
+                    <div id="pendingList" class="stocks-list-area">
+                        <p class="empty-stocks-msg">No pending stocks</p>
+                    </div>
+                </div>
+                <div class="wallet-card wallet-resolved-card">
+                    <div class="wallet-card-label">Resolved Stocks ✅</div>
+                    <div id="resolvedList" class="stocks-list-area">
+                        <p class="empty-stocks-msg">No resolved stocks yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="goal-progress-wrap" style="display: block; margin: 0 auto; width: 75%;">
+                    <div class="goal-progress-header">
+                        <span class="goal-progress-label">Savings Goal Progress</span>
+                        <span class="goal-progress-percent" id="goalProgressPercent">0%</span>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar" id="goalProgressBar" style="width:0%"></div>
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REPORT SCREEN -->
+    <section id="report" class="page hide">
+        <h1>Budget Report</h1>
+        <div id="reportContainer">
+            <div id="reportFilters">
+                <span>Filter by: </span>
+                <button class="reportFilterBtn active" data-filter="all" onclick="updateBudgetReport('all')">All</button>
+                <button class="reportFilterBtn" data-filter="food" onclick="updateBudgetReport('food')">Food</button>
+                <button class="reportFilterBtn" data-filter="healthcare" onclick="updateBudgetReport('healthcare')">Healthcare</button>
+                <button class="reportFilterBtn" data-filter="hygiene" onclick="updateBudgetReport('hygiene')">Hygiene</button>
+                <button class="reportFilterBtn" data-filter="entertainment" onclick="updateBudgetReport('entertainment')">Entertainment</button>
+            </div>
+            <div class="report-summary">
+                <h3>Summary</h3>
+                <div class="report-stats-grid">
+                    <div class="report-stat-card">
+                        <span class="report-stat-label">Total Earned 💰</span>
+                        <span class="report-stat-value">$<span id="earnedAmount">0</span></span>
+                    </div>
+                    <div class="report-stat-card">
+                        <span class="report-stat-label">Total Spent 💸</span>
+                        <span class="report-stat-value" id="totalSpent">$0</span>
+                    </div>
+                    <div class="report-stat-card">
+                        <span class="report-stat-label">Total Playtime ⏱</span>
+                        <span class="report-stat-value" id="reportTimePlayed">0s</span>
+                    </div>
+                    <div class="report-stat-card">
+                        <span class="report-stat-label">Chores Done 🧹</span>
+                        <span class="report-stat-value" id="reportChores">0</span>
+                    </div>
+                    <div class="report-stat-card">
+                        <span class="report-stat-label">Number of Times You Spent Money on Your Pet 🛒</span>
+                        <span class="report-stat-value" id="reportSpendingActions">0</span>
+                    </div>
+                </div>
+            </div>
+            <h3>Spending Breakdown</h3>
+            <div id="foodRow" class="report-category">
+                <h4>Food 🍖</h4>
+                <div class="bar-container"><div class="bar" id="foodBar" style="width:0%;"></div></div>
+                <p><span id="foodAmount">$0</span> (<span id="foodPercent">0</span>%)</p>
+            </div>
+            <div id="healthcareRow" class="report-category">
+                <h4>Healthcare 🏥</h4>
+                <div class="bar-container"><div class="bar" id="healthcareBar" style="width:0%;"></div></div>
+                <p><span id="healthcareAmount">$0</span> (<span id="healthcarePercent">0</span>%)</p>
+            </div>
+            <div id="hygieneRow" class="report-category">
+                <h4>Hygiene 🛁</h4>
+                <div class="bar-container"><div class="bar" id="hygieneBar" style="width:0%;"></div></div>
+                <p><span id="hygieneAmount">$0</span> (<span id="hygienePercent">0</span>%)</p>
+            </div>
+            <div id="entertainmentRow" class="report-category">
+                <h4>Entertainment 🎮</h4>
+                <div class="bar-container"><div class="bar" id="entertainmentBar" style="width:0%;"></div></div>
+                <p><span id="entertainmentAmount">$0</span> (<span id="entertainmentPercent">0</span>%)</p>
+            </div>
+            <div class="goal-progress-wrap">
+                <div class="goal-progress-header">
+                    <span class="goal-progress-label">Savings Goal Progress</span>
+                    <span class="goal-progress-percent" id="reportGoalProgressPercent">0%</span>
+                </div>
+                <div class="bar-container">
+                    <div class="bar" id="reportGoalProgressBar" style="width:0%"></div>
+                </div>
+            </div>
+            <button id="backToGameBtn">Back to Game</button>
+        </div>
+    </section>
+
+    <!-- HELP SCREEN -->
+    <section id="help" class="page hide">
+        <div style="background-color:white;">
+            <h2>How to Play - VirtuPals</h2>
+            <div class="faq-item">
+                <h3 class="faq-question">Objective 📋</h3>
+                <div class="faq-answer"><p>Take care of your virtual pet while saving money towards your goal. Balance your pet's needs with your budget!</p></div>
+            </div>
+            <div class="faq-item">
+                <h3 class="faq-question">Basic Actions 🎮</h3>
+                <div class="faq-answer">
+                    <ul>
+                        <li><strong>Feed</strong> - Reduces hunger ($5 per meal)</li>
+                        <li><strong>Play</strong> - Increases happiness ($1 per play session)</li>
+                        <li><strong>Rest</strong> - Restores energy (free)</li>
+                        <li><strong>Clean</strong> - Improves cleanliness ($1 per wash)</li>
+                        <li><strong>Vet</strong> - Heals your pet ($5 per visit)</li>
+                        <li><strong>Chores</strong> - Earn money ($2 per chore)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="faq-item">
+                <h3 class="faq-question">Understanding Stats 📊</h3>
+                <div class="faq-answer">
+                    <ul>
+                        <li><strong>Hunger</strong> - Increases over time. Feed your pet when high!</li>
+                        <li><strong>Energy</strong> - Depletes naturally. Let pet rest to recover.</li>
+                        <li><strong>Happiness</strong> - Decreases without interaction. Play with your pet!</li>
+                        <li><strong>Cleanliness</strong> - Gets dirty over time. Keep pet clean.</li>
+                        <li><strong>Health</strong> - Suffers if pet is neglected. Visit vet if low!</li>
+                        <li><strong>Age</strong> - Increases every 5 seconds. Pet evolves through life stages.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="faq-item">
+                <h3 class="faq-question">Pro Tips 💡</h3>
+                <div class="faq-answer">
+                    <ul>
+                        <li>Do chores regularly to earn money for your goal</li>
+                        <li>Watch your pet's emotion - it tells you what they need</li>
+                        <li>Different difficulty levels change how fast stats degrade</li>
+                        <li>Your pet changes appearance as it ages (Baby → Young → Adult → Senior)</li>
+                        <li>If health drops too low AND pet gets very old, they may pass away</li>
+                        <li>Check Budget Report to track spending by category</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="faq-item">
+                <h3 class="faq-question">Difficulty Levels ⚙️</h3>
+                <div class="faq-answer">
+                    <ul>
+                        <li><strong>Easy</strong> - Stats degrade slowly, more time to react</li>
+                        <li><strong>Normal</strong> - Balanced challenge (recommended for beginners)</li>
+                        <li><strong>Hard</strong> - Stats degrade fast, requires constant attention</li>
+                    </ul>
+                </div>
+                <div class="faq-item">
+                <h3 class="faq-question">Difficulty Levels ⚙️</h3>
+                <div class="faq-answer">
+                    <ul>
+                        <li><strong>Easy</strong> - Stats degrade slowly, more time to react</li>
+                        <li><strong>Normal</strong> - Balanced challenge (recommended for beginners)</li>
+                        <li><strong>Hard</strong> - Stats degrade fast, requires constant attention</li>
+                    </ul>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHATBOT WIDGET -->
+    <div id="chatbotBubble" class="hide">
+        <button id="chatbotToggle">Virtual Assistant</button>
+        <div id="chatbotWindow">
+            <div id="chatbotHeader">
+                <span>VirtuPals Assistant</span>
+                <button id="chatbotClose">✕</button>
+            </div>
+            <div id="chatbotMessages"></div>
+            <div id="chatbotQuestions"></div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>
